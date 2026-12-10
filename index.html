@@ -401,6 +401,11 @@ html:lang(en) .section-title,html:lang(en) .extra-title{letter-spacing:-.05em}
   height: .82em;
   fill: currentColor;
 }
+.store-download{display:flex;align-items:center;gap:11px;min-height:50px;margin-top:10px;padding:12px 17px;border:1px solid #6c7465;border-radius:3px;background:#fff;color:#262d21;font-size:14px;font-weight:550;line-height:1.35}
+.store-download>svg{width:23px;height:23px;flex:none}
+.store-download>.ico{width:17px;height:17px;margin-left:auto}
+.store-download:hover{background:#e7eddf;border-color:#414839}
+.store-download:focus-visible{outline:2px solid #414839;outline-offset:3px}
 .download-help{margin-top:18px;color:#60615e;font-size:13px;line-height:1.65}
 .download-help .download-notice{display:flex;align-items:baseline;gap:9px;font-size:13px}
 .download-notice>span{display:inline-grid;place-items:center;flex:none;align-self:center;width:17px;height:17px;border:1px solid #727a70;border-radius:50%;font-family:Georgia,serif;font-size:12px}
@@ -811,6 +816,11 @@ html:has(.viewer[open]) { overflow: hidden }
           <a href="https://github.com/gddjag/QCam/releases/download/v1.0.10/QCam-Windows-x64-1.0.10-Setup.exe">Windows x64<span class="download-glyph" aria-hidden="true"></span></a>
           <a href="https://github.com/gddjag/QCam/releases/download/v1.0.10/QCam-Windows-arm64-1.0.10-Setup.exe">Windows ARM64<span class="download-glyph" aria-hidden="true"></span></a>
         </div>
+        <a class="store-download" href="https://apps.microsoft.com/detail/9NRXKSZG3RDG" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7ZM8 7V5a4 4 0 0 1 8 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 11h3v3H8zm5 0h3v3h-3zm-5 5h3v3H8zm5 0h3v3h-3z" fill="currentColor"/></svg>
+          <span>从 Microsoft Store 获取</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>
+        </a>
         <aside class="download-help" aria-label="Windows 安装说明">
           <p class="download-notice"><span aria-hidden="true">i</span>安装包未签名。Edge 可能提示“通常不会下载”。</p>
           <details>
@@ -863,6 +873,7 @@ html:has(.viewer[open]) { overflow: hidden }
   </dialog>
   <script>
     const english = {
+  "从 Microsoft Store 获取": "Get it from Microsoft Store",
   "查看 SHA-256 校验值": "View SHA-256 checksums",
 
   "Windows 安装说明": "Windows installation help",
