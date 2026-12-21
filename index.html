@@ -56,6 +56,10 @@ button{cursor:pointer}
 .cta{padding:15px 22px;color:#14190b;background:var(--lime);border-radius:3px}
 .cta:hover{background:#e1ff81}
 .text-link{padding-block:11px;border-bottom:1px solid #60655c;gap:10px}
+#tutorial-open{background:none;border:0;border-bottom:1px solid #60655c;padding-inline:0}
+#tutorial{width:min(94vw,1120px,calc((100dvh - 84px)*16/9))}
+#tutorial video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+#tutorial a{display:flex;align-items:center;min-height:44px;color:var(--lime);font-size:13px}
 .text-link:hover{border-color:currentColor}
 .ico{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .hero-footer{position:absolute;inset:auto 0 clamp(23px,4.3vh,49px);display:flex;align-items:center;justify-content:space-between;gap:22px;border-top:1px solid #3b403a;padding-top:17px;color:#bfc5ba}
@@ -655,7 +659,7 @@ html:has(.viewer[open]) { overflow: hidden }
           <p class="hero-description">轻映 QCam 是一款<strong>多路虚拟相机</strong>，支持 Windows。一个摄像头可配置多路画面，每路都能独立裁剪、调色和切换横竖屏。</p>
           <div class="hero-actions">
             <a href="#platforms" class="cta">了解多平台开播 <svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></a>
-            <a href="#demos" class="text-link">观看操作演示 <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+            <button type="button" id="tutorial-open" class="text-link" aria-haspopup="dialog" aria-controls="tutorial">使用教程 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor"/><path d="M10 7.5 17 12 10 16.5Z" fill="currentColor" stroke="none"/></svg></button>
           </div>
         </div>
         <div class="hero-media">
@@ -865,6 +869,17 @@ html:has(.viewer[open]) { overflow: hidden }
   </div>
 </section>
   </main>
+  <dialog class="viewer" id="tutorial" aria-labelledby="tutorial-title">
+    <div class="viewer-head">
+      <h2 id="tutorial-title">使用教程</h2>
+      <div class="viewer-actions">
+        <a href="https://v.douyin.com/GqTjzR3PtWA/" target="_blank" rel="noopener noreferrer">在抖音观看 ↗</a>
+        <button type="button" id="tutorial-close" autofocus>关闭</button>
+      </div>
+    </div>
+    <video controls playsinline preload="none" aria-labelledby="tutorial-title"></video>
+  </dialog>
+
   <dialog class="viewer" id="guide-viewer" aria-labelledby="viewer-title">
     <div class="viewer-head">
       <h2 id="viewer-title">软件截图</h2>
@@ -914,7 +929,8 @@ html:has(.viewer[open]) { overflow: hidden }
   "多路虚拟相机": "a multi-output virtual camera",
   "，支持 Windows。一个摄像头可配置多路画面，每路都能独立裁剪、调色和切换横竖屏。": ". Use QCam on Windows to turn one camera feed into multiple channels. Crop, color-correct, and choose landscape or portrait for each one.",
   "了解多平台开播": "Explore streaming",
-  "观看操作演示": "Watch demos",
+  "使用教程": "Tutorial",
+  "在抖音观看 ↗": "Watch on Douyin ↗",
   "查看轻映 QCam 工作台和图文教程": "See the QCam workbench and quick-start guide",
   "轻映 QCam 实际工作台，主播镜头同时显示在多个通道内": "QCam workbench showing the same host on several channels",
   "QCam 工作台": "QCam workbench",
@@ -1129,6 +1145,23 @@ html:has(.viewer[open]) { overflow: hidden }
     const viewerScroll = document.querySelector('#viewer-scroll');
     const viewerScale = document.querySelector('#viewer-scale');
     const originalImage = document.querySelector('#original-image');
+    const tutorial = document.querySelector('#tutorial');
+    const player = tutorial.querySelector('video');
+    document.querySelector('#tutorial-open').addEventListener('click', () => {
+      tutorial.showModal();
+      player.src = 'assets/qcam-tutorial.mp4';
+      player.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
+    });
+    document.querySelector('#tutorial-close').addEventListener('click', () => tutorial.close());
+    tutorial.addEventListener('click', event => {
+      if (event.target === tutorial) tutorial.close();
+    });
+    tutorial.addEventListener('close', () => {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+    });
+
     let viewerOpener;
     function renderViewerText(original) {
       viewerScale.textContent = t(original ? '适应屏幕' : '原始尺寸');
